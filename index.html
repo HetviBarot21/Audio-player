@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="player">
+
+    <div class="album-art">
+        <div class="art-placeholder">♪</div>
+    </div>
+
+    <div class="track-info">
+        <p class="track-title">Sample Track</p>
+        <p class="track-artist">Unknown Artist</p>
+    </div>
+
+    <audio id="audio">
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="progress-section">
+        <span id="current">0:00</span>
+        <div class="bar-wrap" id="progressWrap">
+            <div class="bar-bg">
+                <div class="bar-fill" id="progressFill"></div>
+            </div>
+            <input type="range" id="progress" value="0" min="0" max="100" step="0.1">
+        </div>
+        <span id="duration">0:00</span>
+    </div>
+
+    <div class="controls">
+        <button class="ctrl-btn" id="shuffleBtn" title="Shuffle">⇄</button>
+        <button class="ctrl-btn skip-btn" id="skipBackBtn" title="Back 10s">
+            <span class="skip-icon">↺</span><span class="skip-num">10</span>
+        </button>
+        <button class="play-btn" id="playPauseBtn" title="Play / Pause">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="#000">
+                <path id="playPausePath" d="M8 5v14l11-7z"/>
+            </svg>
+        </button>
+        <button class="ctrl-btn skip-btn" id="skipFwdBtn" title="Forward 10s">
+            <span class="skip-icon">↻</span><span class="skip-num">10</span>
+        </button>
+        <button class="ctrl-btn" id="restartBtn" title="Restart">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/>
+            </svg>
+        </button>
+    </div>
+
+    <div class="bottom-row">
+        <button class="icon-btn" id="muteBtn">🔊</button>
+        <div class="bar-wrap" id="volumeWrap">
+            <div class="bar-bg">
+                <div class="bar-fill" id="volumeFill" style="width:100%"></div>
+            </div>
+            <input type="range" id="volume" min="0" max="1" step="0.01" value="1">
+        </div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
